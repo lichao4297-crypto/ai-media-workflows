@@ -20,9 +20,14 @@ TOKEN_FILE = os.path.join(CONF_DIR, "receiver_token")
 PUSH = os.path.expanduser("~/push_draft.py")
 
 
-def read_token():
-    with open(TOKEN_FILE, encoding="utf-8") as f:
-        return f.read().strip()
+def read_tokens():
+    tokens = []
+    for name in ("receiver_token", "receiver_token_wb"):
+        path = os.path.join(CONF_DIR, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                tokens.append(f.read().strip())
+    return tokens
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -46,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/push":
             return self.reply(404, {"ok": False, "error": "not found"})
-        if self.headers.get("X-Qiuer-Token", "") != read_token():
+        if self.headers.get("X-Qiuer-Token", "") not in read_tokens():
             return self.reply(401, {"ok": False, "error": "bad token"})
         try:
             length = int(self.headers.get("Content-Length", 0))
