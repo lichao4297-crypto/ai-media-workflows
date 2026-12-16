@@ -1,0 +1,11 @@
+# Credentials and local state, never commit these
+.qiuer-wechat/
+**/config.json
+**/token_cache.json
+**/receiver_token
+**/receiver_token_wb
+**/.receiver_token
+
+# Python
+__pycache__/
+*.pyc
